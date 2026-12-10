@@ -1,0 +1,331 @@
+{
+  "ClassName": "Scene",
+  "Object": {
+    "SHWindowWeights": [
+      1,
+      0.800000011920929,
+      0.6000000238418579
+    ],
+    "FogType": "height_fog",
+    "HeightFogDensity": 0.009999999776482582,
+    "HeightFogFalloff": 0.10000000149011612,
+    "HeightFogMaxOpacity": 0.800000011920929,
+    "NodeHierarchy": {
+      "ClassName": "SceneNode",
+      "Object": {
+        "Id": "5556a284-fd62-474e-8ddc-67b449de03b6",
+        "PrefabId": "",
+        "Name": "Root",
+        "Children": [
+          {
+            "ClassName": "DirectionalLight",
+            "Object": {
+              "SunLight": true,
+              "Intensity": 10,
+              "Id": "ec36db16-5163-47b8-b6bc-a50914c1f105",
+              "PrefabId": "",
+              "Position": [
+                1,
+                1,
+                1
+              ],
+              "QuatRotation": [
+                -0.2798481285572052,
+                0.3647052049636841,
+                0.1159169003367424,
+                0.8804762363433838
+              ],
+              "GeometryCache": ""
+            }
+          },
+          {
+            "ClassName": "PerspectiveCamera",
+            "Object": {
+              "FovVertical": 0.10000000149011612,
+              "HDR": true,
+              "BloomEnabled": false,
+              "Id": "1a0b48c9-8466-4627-9096-d5508f542b87",
+              "PrefabId": "",
+              "Position": [
+                1.1378117799758911,
+                4.257957458496094,
+                37.98517608642578
+              ],
+              "Scale": [
+                0.9999985098838806,
+                0.9999985098838806,
+                0.999999463558197
+              ],
+              "QuatRotation": [
+                -0.04409361258149147,
+                0.014984465204179287,
+                0.0006614370504394174,
+                0.9989147782325745
+              ],
+              "GeometryCache": ""
+            }
+          },
+          {
+            "ClassName": "SceneNode",
+            "Object": {},
+            "Init": {
+              "assetId": "/assets/characters/SKM_Manny_Simple/SKM_Manny_Simple.glb",
+              "patch": [
+                {
+                  "kind": "set",
+                  "path": [
+                    "Object",
+                    "Id"
+                  ],
+                  "value": "079a5eca-8d87-4485-9091-8cf235ea5697"
+                },
+                {
+                  "kind": "set",
+                  "path": [
+                    "Object",
+                    "Name"
+                  ],
+                  "value": "SKM_Manny_Simple"
+                },
+                {
+                  "kind": "set",
+                  "path": [
+                    "Object",
+                    "Script"
+                  ],
+                  "value": "/assets/plugins/0yao/physics-tools/externalanimations.ts"
+                },
+                {
+                  "kind": "set",
+                  "path": [
+                    "Object",
+                    "Scripts"
+                  ],
+                  "value": [
+                    {
+                      "ClassName": "ScriptAttachment",
+                      "Object": {
+                        "Script": "/assets/plugins/0yao/physics-tools/externalanimations.ts",
+                        "Config": {
+                          "ClassName": "JSONData",
+                          "Object": {
+                            "JSONData": [
+                              {
+                                "ClassName": "JSONString",
+                                "Object": {
+                                  "value": "externalAnimations",
+                                  "name": "__editorPluginType"
+                                }
+                              },
+                              {
+                                "ClassName": "JSONString",
+                                "Object": {
+                                  "value": "humanoid",
+                                  "name": "bindMode"
+                                }
+                              },
+                              {
+                                "ClassName": "JSONBool",
+                                "Object": {
+                                  "value": true,
+                                  "name": "loop"
+                                }
+                              },
+                              {
+                                "ClassName": "JSONNumber",
+                                "Object": {
+                                  "value": 1,
+                                  "name": "speed"
+                                }
+                              },
+                              {
+                                "ClassName": "JSONArray",
+                                "Object": {
+                                  "name": "importedClips"
+                                }
+                              },
+                              {
+                                "ClassName": "JSONString",
+                                "Object": {
+                                  "value": "/assets/animations/idle.zprefab",
+                                  "name": "animationPrefab"
+                                }
+                              },
+                              {
+                                "ClassName": "JSONString",
+                                "Object": {
+                                  "value": "idle/root|Take 001|BaseLayer",
+                                  "name": "defaultClip"
+                                }
+                              },
+                              {
+                                "ClassName": "JSONString",
+                                "Object": {
+                                  "value": "",
+                                  "name": "lastAppliedClip"
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "kind": "set",
+                  "path": [
+                    "Object",
+                    "ScriptConfig"
+                  ],
+                  "value": {
+                    "ClassName": "JSONData",
+                    "Object": {
+                      "JSONData": [
+                        {
+                          "ClassName": "JSONString",
+                          "Object": {
+                            "value": "externalAnimations",
+                            "name": "__editorPluginType"
+                          }
+                        },
+                        {
+                          "ClassName": "JSONString",
+                          "Object": {
+                            "value": "humanoid",
+                            "name": "bindMode"
+                          }
+                        },
+                        {
+                          "ClassName": "JSONBool",
+                          "Object": {
+                            "value": true,
+                            "name": "loop"
+                          }
+                        },
+                        {
+                          "ClassName": "JSONNumber",
+                          "Object": {
+                            "value": 1,
+                            "name": "speed"
+                          }
+                        },
+                        {
+                          "ClassName": "JSONArray",
+                          "Object": {
+                            "name": "importedClips"
+                          }
+                        },
+                        {
+                          "ClassName": "JSONString",
+                          "Object": {
+                            "value": "/assets/animations/idle.zprefab",
+                            "name": "animationPrefab"
+                          }
+                        },
+                        {
+                          "ClassName": "JSONString",
+                          "Object": {
+                            "value": "idle/root|Take 001|BaseLayer",
+                            "name": "defaultClip"
+                          }
+                        },
+                        {
+                          "ClassName": "JSONString",
+                          "Object": {
+                            "value": "",
+                            "name": "lastAppliedClip"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "kind": "set",
+                  "path": [
+                    "Object",
+                    "ScriptConfigs"
+                  ],
+                  "value": {
+                    "ClassName": "JSONArray",
+                    "Object": {
+                      "JSONArray": [
+                        {
+                          "ClassName": "JSONData",
+                          "Object": {
+                            "JSONData": [
+                              {
+                                "ClassName": "JSONString",
+                                "Object": {
+                                  "value": "externalAnimations",
+                                  "name": "__editorPluginType"
+                                }
+                              },
+                              {
+                                "ClassName": "JSONString",
+                                "Object": {
+                                  "value": "humanoid",
+                                  "name": "bindMode"
+                                }
+                              },
+                              {
+                                "ClassName": "JSONBool",
+                                "Object": {
+                                  "value": true,
+                                  "name": "loop"
+                                }
+                              },
+                              {
+                                "ClassName": "JSONNumber",
+                                "Object": {
+                                  "value": 1,
+                                  "name": "speed"
+                                }
+                              },
+                              {
+                                "ClassName": "JSONArray",
+                                "Object": {
+                                  "name": "importedClips"
+                                }
+                              },
+                              {
+                                "ClassName": "JSONString",
+                                "Object": {
+                                  "value": "/assets/animations/idle.zprefab",
+                                  "name": "animationPrefab"
+                                }
+                              },
+                              {
+                                "ClassName": "JSONString",
+                                "Object": {
+                                  "value": "idle/root|Take 001|BaseLayer",
+                                  "name": "defaultClip"
+                                }
+                              },
+                              {
+                                "ClassName": "JSONString",
+                                "Object": {
+                                  "value": "",
+                                  "name": "lastAppliedClip"
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "MainCamera": "1a0b48c9-8466-4627-9096-d5508f542b87",
+    "AerialPerspectiveDistance": 4000,
+    "Cloudy": 0.45,
+    "CloudIntensity": 15
+  }
+}

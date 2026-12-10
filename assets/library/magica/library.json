@@ -1,0 +1,152 @@
+{
+  "available": true,
+  "rootName": "ChaosVoxelWorld ????",
+  "models": [
+    {
+      "id": "vox:3x3x3.vox",
+      "label": "3x3x3",
+      "relativePath": "3x3x3.vox",
+      "folder": [],
+      "url": "/assets/library/magica/vox/3x3x3.vox"
+    },
+    {
+      "id": "vox:anim/deer.vox",
+      "label": "deer",
+      "relativePath": "anim/deer.vox",
+      "folder": [
+        "anim"
+      ],
+      "url": "/assets/library/magica/vox/anim/deer.vox"
+    },
+    {
+      "id": "vox:anim/T-Rex.vox",
+      "label": "T-Rex",
+      "relativePath": "anim/T-Rex.vox",
+      "folder": [
+        "anim"
+      ],
+      "url": "/assets/library/magica/vox/anim/T-Rex.vox"
+    },
+    {
+      "id": "vox:cars.vox",
+      "label": "cars",
+      "relativePath": "cars.vox",
+      "folder": [],
+      "url": "/assets/library/magica/vox/cars.vox"
+    },
+    {
+      "id": "vox:castle.vox",
+      "label": "castle",
+      "relativePath": "castle.vox",
+      "folder": [],
+      "url": "/assets/library/magica/vox/castle.vox"
+    },
+    {
+      "id": "vox:chr_knight.vox",
+      "label": "chr_knight",
+      "relativePath": "chr_knight.vox",
+      "folder": [],
+      "url": "/assets/library/magica/vox/chr_knight.vox"
+    },
+    {
+      "id": "vox:doom.vox",
+      "label": "doom",
+      "relativePath": "doom.vox",
+      "folder": [],
+      "url": "/assets/library/magica/vox/doom.vox"
+    },
+    {
+      "id": "vox:menger.vox",
+      "label": "menger",
+      "relativePath": "menger.vox",
+      "folder": [],
+      "url": "/assets/library/magica/vox/menger.vox"
+    },
+    {
+      "id": "vox:monu1.vox",
+      "label": "monu1",
+      "relativePath": "monu1.vox",
+      "folder": [],
+      "url": "/assets/library/magica/vox/monu1.vox"
+    },
+    {
+      "id": "vox:monu2.vox",
+      "label": "monu2",
+      "relativePath": "monu2.vox",
+      "folder": [],
+      "url": "/assets/library/magica/vox/monu2.vox"
+    },
+    {
+      "id": "vox:monu3.vox",
+      "label": "monu3",
+      "relativePath": "monu3.vox",
+      "folder": [],
+      "url": "/assets/library/magica/vox/monu3.vox"
+    },
+    {
+      "id": "vox:room.vox",
+      "label": "room",
+      "relativePath": "room.vox",
+      "folder": [],
+      "url": "/assets/library/magica/vox/room.vox"
+    },
+    {
+      "id": "vox:teapot.vox",
+      "label": "teapot",
+      "relativePath": "teapot.vox",
+      "folder": [],
+      "url": "/assets/library/magica/vox/teapot.vox"
+    }
+  ],
+  "programs": [
+    {
+      "id": "shader:gear.txt",
+      "label": "gear",
+      "relativePath": "gear.txt",
+      "source": "// xs_begin\n// author : '@mode_vis'\n// arg : { var = 'm_teeth' name = 'Teeth' value = '6'   range = '3 64'    step = '1'\tprecision = '0' }\n// arg : { var = 'm_inner' name = 'Inner' value = '0.5' range = '0.0 1.0' step = '0.05'\tprecision = '2' }\n// xs_end\n\n//===== built-in args =====\n// uniform vec3\t\ti_volume_size;\t\t// volume size [1-256]\n// uniform float\ti_color_index;\t\t// current color index [0-255]\n// uniform int\t\ti_num_color_sels;\t// number of color selections [1-255]\n\n//===== built-in functions ===== \n// float voxel( vec3 v );\t\t\t\t// get voxel color index\n// float color_sel( float k );\t\t\t// get kth selected color index\n// vec4 palette( float index );\t\t\t// get palette color\n\n// generate a new voxel color index [0, 255] at position v ( v is at the center of voxel, such as vec3( 1.5, 2.5, 4.5 ) )\nfloat map( vec3 v ) {\n\tfloat evo = 1.0;\n\t\n\tvec3 center = i_volume_size * 0.5;\n\tvec3 p = (v-center);\n\tp.z = 1.0;\n\tfloat r = 0.12*min(i_volume_size.x,i_volume_size.y);\n\tfloat R = length(p);\n\tfloat a = atan(p.y,p.x);\n\tfloat f = smoothstep(-.5, evo, cos(a * m_teeth)) * r + r * 3.0;\n\tfloat d = step(r*4.*m_inner,R);\n\tfloat col = d * vec3( 1.-step(f,R)) ;\n\treturn col* i_color_index;\n}",
+      "arguments": []
+    },
+    {
+      "id": "shader:mandelbulb.txt",
+      "label": "mandelbulb",
+      "relativePath": "mandelbulb.txt",
+      "source": "// xs_begin\n// author : 'ephtracy'\n// arg : { var = 'm_degree' name = 'Degree' value = '3'   range = '3 64'    step = '1'    precision = '0' }\n// xs_end\n\n//===== built-in args =====\n// uniform vec3\t\ti_volume_size;\t\t// volume size [1-256]\n// uniform float\ti_color_index;\t\t// current color index [0-255]\n// uniform int\t\ti_num_color_sels;\t// number of color selections [1-255]\n\n//===== built-in functions ===== \n// float voxel( vec3 v );\t\t\t\t// get voxel color index\n// float color_sel( float k );\t\t\t// get kth selected color index\n// vec4 palette( float index );\t\t\t// get palette color\n\nvec3 powern( vec3 v, float n ) {\n\tfloat r = length( v );\n\tfloat phi = atan( v.y, v.x );\n\tfloat theta = atan( length( v.xy ), v.z );\n\n\tr = pow( r, n );\n\tphi *= n;\n\ttheta *= n;\n\n\treturn r * vec3(\n\t\tsin( theta ) * vec2( cos( phi ), sin( phi ) ),\n\t\tcos( theta )\n\t);\n}\n\n// generate a new voxel color index [0, 255] at position v ( v is at the center of voxel, such as vec3( 1.5, 2.5, 4.5 ) )\nfloat map( vec3 v ) {\n\tfloat n = max( m_degree, 4.0 );\n\t\n\tvec3 center = i_volume_size * 0.5;\n\t\n\tfloat size = min( min( center.x, center.y ), center.z );\n\n\tvec3 u = ( v - center ) / size * 1.1;\n\n\tfor ( int i = 0; i < 8; i++ ) {\n\t\tu = powern( u, vec3(n) ) + u;\n\t}\n\t\n\treturn i_color_index * step( length( u ), 2.0 );\n}",
+      "arguments": []
+    },
+    {
+      "id": "shader:poly.txt",
+      "label": "poly",
+      "relativePath": "poly.txt",
+      "source": "// xs_begin\n// author : 'ephtracy'\n// arg : { var = 'm_side'  name = 'Side'  value = '3'   range = '3 64'    step = '1'    precision = '0' }\n// arg : { var = 'm_angle' name = 'Angle' value = '0'   range = '0 360'   step = '5'    precision = '0' }\n// xs_end\n\n//===== built-in args =====\n// uniform vec3\t\ti_volume_size;\t\t// volume size [1-256]\n// uniform float\ti_color_index;\t\t// current color index [0-255]\n// uniform int\t\ti_num_color_sels;\t// number of color selections [1-255]\n\n//===== built-in functions ===== \n// float voxel( vec3 v );\t\t\t\t// get voxel color index\n// float color_sel( float k );\t\t\t// get kth selected color index\n// vec4 palette( float index );\t\t\t// get palette color\n\n// generate a new voxel color index [0, 255] at position v ( v is at the center of voxel, such as vec3( 1.5, 2.5, 4.5 ) )\nfloat map( vec3 v ) {\n\tconst float PI = 3.1415926;\n\n\t// model center\n\tvec3 center = i_volume_size * 0.5;\n\t\n\t// 2D pos\n\tvec2 u = ( v - center ).xy;\n\n\t// poly\n\tfloat angle = PI * 2.0 / max( floor( m_side ), 3.0 );\n\tfloat t = min( center.x, center.y );\n\n\t// polar coord\n\tfloat r = length( u );\n\tfloat theta = atan( u.y, u.x ) + PI + m_angle / 180.0 * PI;\n\n\tr *= cos( angle * abs( fract( theta / angle ) - 0.5 ) );\n\tt *= cos( angle * 0.5 );\n\n\tr = max( r, 0.0 );\n\tt = max( t, 0.0 );\n\n\treturn i_color_index * step( r, t );\n}\n",
+      "arguments": []
+    },
+    {
+      "id": "shader:round.txt",
+      "label": "round",
+      "relativePath": "round.txt",
+      "source": "// xs_begin\n// src : 'https://www.iquilezles.org/www/articles/distfunctions/distfunctions.htm'\n// arg : { var = 'm_radius' name = 'Radius' value = '5'   range = '0 64'    step = '0.1'    precision = '1' }\n// xs_end\n\n//===== built-in args =====\n// uniform vec3\t\ti_volume_size;\t\t// volume size [1-256]\n// uniform float\ti_color_index;\t\t// current color index [0-255]\n// uniform int\t\ti_num_color_sels;\t// number of color selections [1-255]\n\n//===== built-in functions ===== \n// float voxel( vec3 v );\t\t\t\t// get voxel color index\n// float color_sel( float k );\t\t\t// get kth selected color index\n// vec4 palette( float index );\t\t\t// get palette color\n\n// generate a new voxel color index [0, 255] at position v ( v is at the center of voxel, such as vec3( 1.5, 2.5, 4.5 ) )\nfloat map( vec3 v ) {\n\tv -= i_volume_size * 0.5;\n\tvec3 q = abs(v) - i_volume_size * 0.5 + m_radius;\n\tif ( length(max(q,0.0)) + min(max(q.x,max(q.y,q.z)),0.0) < m_radius ) {\n\t\treturn i_color_index;\n\t}\n\treturn 0.0;\n}\n",
+      "arguments": []
+    },
+    {
+      "id": "shader:sphere.txt",
+      "label": "sphere",
+      "relativePath": "sphere.txt",
+      "source": "// xs_begin\n// author : 'ephtracy'\n// xs_end\n\n//===== built-in args =====\n// uniform vec3\t\ti_volume_size;\t\t// volume size [1-256]\n// uniform float\ti_color_index;\t\t// current color index [0-255]\n// uniform int\t\ti_num_color_sels;\t// number of color selections [1-255]\n\n//===== built-in functions ===== \n// float voxel( vec3 v );\t\t\t\t// get voxel color index\n// float color_sel( float k );\t\t\t// get kth selected color index\n// vec4 palette( float index );\t\t\t// get palette color\n\n// generate a new voxel color index [0, 255] at position v ( v is at the center of voxel, such as vec3( 1.5, 2.5, 4.5 ) )\nfloat map( vec3 v ) {\n\tconst float PI = 3.1415926;\n\tv = ( v - i_volume_size * 0.5 ) / ( i_volume_size * 0.5 );\n\treturn i_color_index * step( length( v ), 1.0 );\n}\n",
+      "arguments": []
+    },
+    {
+      "id": "shader:stair.txt",
+      "label": "stair",
+      "relativePath": "stair.txt",
+      "source": "// xs_begin\n// arg : { var = 'm_width'\tname = 'Width'\tvalue = '1' range = '1 128' step = '1' precision = '0' }\n// arg : { var = 'm_rise'\tname = 'Rise'\tvalue = '1' range = '0 256' step = '1' precision = '0' }\n// arg : { var = 'm_thick'\tname = 'Thick'\tvalue = '1' range = '1 256' step = '1' precision = '0' }\n// arg : { var = 'm_dir'\tname = 'Dir'\tvalue = '0' range = '0 3'\tstep = '1' precision = '0' }\n// xs_end\n\n//===== built-in args =====\n// uniform vec3\t\ti_volume_size;\t\t// volume size [1-256]\n// uniform float\ti_color_index;\t\t// current color index [0-255]\n// uniform int\t\ti_num_color_sels;\t// number of color selections [1-255]\n\n//===== built-in functions ===== \n// float voxel( vec3 v );\t\t\t\t// get voxel color index\n// float color_sel( float k );\t\t\t// get kth selected color index\n// vec4 palette( float index );\t\t\t// get palette color\n\n// generate a new voxel color index [0, 255] at position v ( v is at the center of voxel, such as vec3( 1.5, 2.5, 4.5 ) )\nfloat map( vec3 v ) {\n\tif ( m_dir > 2.5 ) {\n\t\tv.xy = vec2( v.y, i_volume_size.x - v.x );\n\t} else if ( m_dir > 1.5 ) {\n\t\tv.x = i_volume_size.x - v.x;\n\t} else if ( m_dir > 0.5 ) {\n\t\tv.xy = vec2( i_volume_size.y - v.y, v.x );\n\t}\n\n\tfloat n = floor( v.x / m_width );\n\tfloat h = i_volume_size.z - m_rise * n;\n\n\tif ( v.z > h || v.z < h - m_thick ) {\n\t\treturn 0.0;\n\t}\n\n\treturn color_sel( mod( n + 0.5, float( i_num_color_sels ) ) );\n}\n",
+      "arguments": []
+    },
+    {
+      "id": "shader:torus.txt",
+      "label": "torus",
+      "relativePath": "torus.txt",
+      "source": "// xs_begin\n// arg : { var = 'm_radius' name = 'Radius' value = '3'   range = '1 128'    step = '1'    precision = '0' }\n// xs_end\n\n//===== built-in args =====\n// uniform vec3\t\ti_volume_size;\t\t// volume size [1-256]\n// uniform float\ti_color_index;\t\t// current color index [0-255]\n// uniform int\t\ti_num_color_sels;\t// number of color selections [1-255]\n\n//===== built-in functions ===== \n// float voxel( vec3 v );\t\t\t\t// get voxel color index\n// float color_sel( float k );\t\t\t// get kth selected color index\n// vec4 palette( float index );\t\t\t// get palette color\n\n// generate a new voxel color index [0, 255] at position v ( v is at the center of voxel, such as vec3( 1.5, 2.5, 4.5 ) )\nfloat map(vec3 v) {\n\tvec3 center = i_volume_size * 0.5;\n\tvec3 p = ( v - center );\t\n\n\tif( length( vec2( length(p.xy) - min(center.x,center.y) + m_radius, p.z)) - m_radius > 0.5 ) {\n\t\treturn 0.0;\n\t}\n\t\n\tfloat s = i_volume_size.x / float( i_num_color_sels );\n\treturn color_sel( v.x / s );\n}\n\n",
+      "arguments": []
+    }
+  ]
+}
